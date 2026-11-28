@@ -1,0 +1,84 @@
+{
+  "name": "reusefirst",
+  "version": "1.0.0",
+  "description": "Catch duplicated helpers in pull requests. Compares the functions a branch adds or changes with every function already in the repo (renamed variables and dropped types included) and suggests reusing the existing one. For AI-written code. Terminal, Markdown, JSON and GitHub annotations.",
+  "keywords": [
+    "duplicate-code",
+    "code-duplication",
+    "copy-paste",
+    "copy-paste-detector",
+    "clone-detection",
+    "code-clones",
+    "jscpd",
+    "dry",
+    "reuse",
+    "refactoring",
+    "code-review",
+    "pull-request",
+    "ai",
+    "ai-code-review",
+    "ai-generated-code",
+    "copilot",
+    "claude-code",
+    "cursor",
+    "github-actions",
+    "ci",
+    "lint",
+    "typescript",
+    "javascript",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "CK Giri <ckgdev@gmail.com>",
+  "funding": "https://github.com/ckgiri/reusefirst?sponsor=1",
+  "homepage": "https://github.com/ckgiri/reusefirst",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/reusefirst.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ckgiri/reusefirst/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "reusefirst": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "typescript": ">=4.7 <7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsup": "^8.3.0",
+    "vitest": "^2.1.0"
+  }
+}
